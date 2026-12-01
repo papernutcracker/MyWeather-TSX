@@ -5,6 +5,7 @@ import { useQuery } from '@tanstack/react-query'
 import { getCurrentWeatherByCity, getCurrentWeatherByCoords } from '../api/weatherApi'
 import { SearchCityForm } from '../components/SearchCityForm'
 import type { CurrentWeatherDTO } from '../types/weather.types'
+import styles from './RootLayout.module.css'
 
 export interface WeatherOutletContext {
   city: string
@@ -65,23 +66,34 @@ export function RootLayout() {
   }
 
   return (
-    <div className="app-shell">
-      <header className="site-header">
-        <NavLink className="brand" to="/" aria-label="My Weather — головна">
-          <span className="brand-mark"><CloudSun size={24} /></span>
-          <span>my<span>weather</span></span>
+    <div className={styles.appShell}>
+      <header className={styles.siteHeader}>
+        <NavLink className={styles.brand} to="/" aria-label="My Weather — головна">
+          <span className={styles.brandMark}><CloudSun size={24} /></span>
+          <span className={styles.brandText}>my<span>weather</span></span>
         </NavLink>
         <SearchCityForm city={context.city} onSearch={selectCity} />
-        <nav className="main-nav" aria-label="Головна навігація">
-          <NavLink to={cityParam ? `/?city=${encodeURIComponent(cityParam)}` : '/'} end>Сьогодні</NavLink>
-          <NavLink to={cityParam ? `/forecast?city=${encodeURIComponent(cityParam)}` : '/forecast'}>Прогноз</NavLink>
+        <nav className={styles.mainNav} aria-label="Головна навігація">
+          <NavLink
+            to={cityParam ? `/?city=${encodeURIComponent(cityParam)}` : '/'}
+            end
+            className={({ isActive }) => isActive ? styles.active : undefined}
+          >
+            Сьогодні
+          </NavLink>
+          <NavLink
+            to={cityParam ? `/forecast?city=${encodeURIComponent(cityParam)}` : '/forecast'}
+            className={({ isActive }) => isActive ? styles.active : undefined}
+          >
+            Прогноз
+          </NavLink>
         </nav>
-        <span className="location-indicator"><MapPin size={15} /> Погода поруч</span>
+        <span className={styles.locationIndicator}><MapPin size={15} /> Погода поруч</span>
       </header>
-      <main className="page-content">
+      <main className={styles.pageContent}>
         <Outlet context={context} />
       </main>
-      <footer className="site-footer">Дані прогнозу надані OpenWeatherMap</footer>
+      <footer className={styles.siteFooter}>Дані прогнозу надані OpenWeatherMap</footer>
     </div>
   )
 }

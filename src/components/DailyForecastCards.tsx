@@ -1,5 +1,6 @@
 import type { ForecastItemDTO } from '../types/weather.types'
 import { formatDayLabel } from '../utils/weatherFormatters'
+import styles from './WeatherDetails.module.css'
 import { WeatherIcon } from './WeatherIcon'
 
 interface DailyForecastCardsProps {
@@ -10,7 +11,7 @@ interface DailyForecastCardsProps {
 
 export function DailyForecastCards({ days, selectedDate, onSelect }: DailyForecastCardsProps) {
   return (
-    <div className="daily-grid">
+    <div className={styles.dailyGrid}>
       {days.map(({ date, items }) => {
         const representative = items[Math.floor(items.length / 2)]
         const condition = representative?.weather[0]
@@ -18,13 +19,13 @@ export function DailyForecastCards({ days, selectedDate, onSelect }: DailyForeca
         const low = Math.min(...items.map((item) => item.main.temp_min))
         return (
           <button
-            className={`daily-card ${selectedDate === date ? 'selected' : ''}`}
+            className={`${styles.dailyCard} ${selectedDate === date ? styles.selected : ''}`}
             key={date}
             onClick={() => onSelect(date)}
             aria-pressed={selectedDate === date}
           >
             <span>{formatDayLabel(date)}</span>
-            {condition && <WeatherIcon icon={condition.icon} description={condition.description} />}
+            {condition && <WeatherIcon icon={condition.icon} description={condition.description} className={styles.dailyWeatherIcon} />}
             <strong>{Math.round(high)}° <span>{Math.round(low)}°</span></strong>
           </button>
         )

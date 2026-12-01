@@ -1,0 +1,71 @@
+.searchForm {
+  position: relative;
+  display: flex;
+  width: min(390px, 38vw);
+  height: 44px;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  padding: 0 5px 0 14px;
+  border: 1px solid #e7edf5;
+  border-radius: 12px;
+  color: #8492a8;
+  background: #fff;
+}
+
+.searchForm input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: 13px;
+}
+
+.searchForm input::placeholder {
+  color: #a4afbf;
+}
+
+.searchForm button {
+  border: 0;
+  border-radius: 9px;
+  color: #fff;
+  background: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.searchForm button {
+  padding: 9px 14px;
+}
+
+.formError {
+  position: absolute;
+  z-index: 2;
+  top: 48px;
+  left: 10px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  color: #bc514d;
+  background: #fff2f1;
+  font-size: 11px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .searchForm {
+    order: 3;
+    width: 100%;
+    margin-top: 12px;
+  }
+}

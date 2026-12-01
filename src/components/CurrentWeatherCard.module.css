@@ -1,0 +1,169 @@
+.currentCard {
+  overflow: hidden;
+  padding: 27px 30px 21px;
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(115deg, #347be9 0%, #5089ed 56%, #77a6f1 100%);
+  box-shadow: 0 12px 26px #4480e526;
+}
+
+.currentCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.eyebrow {
+  color: #c6dbff;
+}
+
+.currentCard h1 {
+  margin-top: 7px;
+  font-family: Manrope, sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -.6px;
+}
+
+.currentCard h1 span {
+  color: #d3e2ff;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.currentDate {
+  margin-top: 7px;
+  color: #d6e5ff;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.currentTemperature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.currentTemperature > div {
+  display: grid;
+}
+
+.currentTemperature strong {
+  font-family: Manrope, sans-serif;
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -3px;
+}
+
+.currentTemperature > div > span {
+  margin-top: 5px;
+  color: #e1ecff;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.currentDivider {
+  height: 1px;
+  margin: 15px 0 16px;
+  background: #ffffff3d;
+}
+
+.weatherHighlights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.weatherHighlights > div {
+  display: grid;
+  gap: 5px;
+  padding-left: 18px;
+  border-left: 1px solid #ffffff3d;
+}
+
+.weatherHighlights > div:first-child {
+  padding-left: 0;
+  border: 0;
+}
+
+.weatherHighlights span,
+.sunTimes span {
+  color: #d7e6ff;
+  font-size: 11px;
+}
+
+.weatherHighlights strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sunTimes {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid #ffffff3d;
+}
+
+.sunTimes > div {
+  display: grid;
+  grid-template-columns: 19px auto;
+  align-items: center;
+  gap: 1px 7px;
+}
+
+.sunTimes svg {
+  grid-row: span 2;
+  color: #ffe29a;
+}
+
+.sunTimes strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sunTimes .dayDuration {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin-left: auto;
+  text-align: right;
+}
+
+@media (max-width: 600px) {
+  .currentCard {
+    padding: 21px 17px 17px;
+    border-radius: 15px;
+  }
+
+  .currentCard h1 {
+    font-size: 21px;
+  }
+
+  .weatherHighlights {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px 10px;
+  }
+
+  .weatherHighlights > div:nth-child(3) {
+    padding-left: 0;
+    border: 0;
+  }
+
+  .sunTimes {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .sunTimes .dayDuration {
+    margin-left: 0;
+  }
+
+  .sunTimes span {
+    font-size: 9px;
+  }
+
+  .sunTimes strong {
+    font-size: 10px;
+  }
+}

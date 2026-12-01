@@ -1,0 +1,141 @@
+.appShell {
+  width: min(1190px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+.siteHeader {
+  display: flex;
+  min-height: 92px;
+  align-items: center;
+  gap: 34px;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: Manrope, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -.7px;
+  white-space: nowrap;
+}
+
+.brandText > span {
+  color: var(--blue);
+}
+
+.brandMark {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(140deg, #70b8ff, #477ef2);
+}
+
+.mainNav {
+  display: flex;
+  height: 92px;
+  align-items: center;
+  gap: 24px;
+}
+
+.mainNav a {
+  position: relative;
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: #8591a5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mainNav .active {
+  color: var(--blue);
+}
+
+.mainNav .active::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--blue);
+  content: '';
+}
+
+.locationIndicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #7d8ba0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.pageContent {
+  min-height: calc(100vh - 154px);
+  padding: 35px 0 48px;
+}
+
+.siteFooter {
+  padding: 18px 0 25px;
+  border-top: 1px solid #e8edf5;
+  color: #9aa6b8;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .appShell {
+    width: min(100% - 40px, 760px);
+  }
+
+  .siteHeader {
+    gap: 20px;
+  }
+
+  .locationIndicator {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .appShell {
+    width: calc(100% - 30px);
+  }
+
+  .siteHeader {
+    min-height: 75px;
+    flex-wrap: wrap;
+    gap: 0 15px;
+    padding: 12px 0;
+  }
+
+  .brand {
+    font-size: 17px;
+  }
+
+  .brandMark {
+    width: 35px;
+    height: 35px;
+  }
+
+  .mainNav {
+    height: 38px;
+    gap: 14px;
+    margin-left: auto;
+  }
+
+  .mainNav a {
+    font-size: 11px;
+  }
+
+  .pageContent {
+    min-height: calc(100vh - 140px);
+    padding: 25px 0 34px;
+  }
+}

@@ -3,6 +3,8 @@ import { Search } from 'lucide-react'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
+import feedbackStyles from './Feedback.module.css'
+import styles from './SearchCityForm.module.css'
 
 const searchSchema = z.object({
   city: z.string().trim().min(2, 'Введіть назву міста (мінімум 2 символи)').max(80),
@@ -29,12 +31,12 @@ export function SearchCityForm({ city, onSearch }: SearchCityFormProps) {
   useEffect(() => reset({ city }), [city, reset])
 
   return (
-    <form className="search-form" onSubmit={handleSubmit(({ city: value }) => onSearch(value.trim()))}>
-      <label className="visually-hidden" htmlFor="city-search">Пошук міста</label>
+    <form className={styles.searchForm} onSubmit={handleSubmit(({ city: value }) => onSearch(value.trim()))}>
+      <label className={feedbackStyles.visuallyHidden} htmlFor="city-search">Пошук міста</label>
       <Search size={19} aria-hidden="true" />
       <input id="city-search" placeholder="Знайти місто..." autoComplete="off" {...register('city')} />
       <button type="submit">Знайти</button>
-      {errors.city && <span className="form-error">{errors.city.message}</span>}
+      {errors.city && <span className={styles.formError}>{errors.city.message}</span>}
     </form>
   )
 }
