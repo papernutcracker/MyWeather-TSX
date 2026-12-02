@@ -2,11 +2,13 @@ import { useQuery } from '@tanstack/react-query'
 import axios from 'axios'
 import { ArrowRight, Clock3, MapPin, RefreshCw } from 'lucide-react'
 import { Link, useOutletContext } from 'react-router'
-import { getForecastByCity, getNearbyByCoords } from '../api/weatherApi'
+import { getAirPollutionByCoords, getForecastByCity, getNearbyByCoords } from '../api/weatherApi'
+import { AirQualityCard } from '../components/AirQualityCard'
 import { CityNotFoundState } from '../components/CityNotFoundState'
 import { CurrentWeatherCard } from '../components/CurrentWeatherCard'
 import { HourlyForecastList } from '../components/HourlyForecastList'
 import { NearbyPlacesGrid } from '../components/NearbyPlacesGrid'
+import { OutdoorActivityCard } from '../components/OutdoorActivityCard'
 import type { WeatherOutletContext } from '../layouts/RootLayout'
 import { groupForecastByDay } from '../utils/weatherFormatters'
 import feedbackStyles from '../components/Feedback.module.css'
@@ -23,6 +25,11 @@ export function TodayPage() {
   const nearbyQuery = useQuery({
     queryKey: ['weather', 'nearby', weather?.coord.lat, weather?.coord.lon],
     queryFn: () => getNearbyByCoords(weather!.coord.lat, weather!.coord.lon),
+    enabled: Boolean(weather),
+  })
+  const airQualityQuery = useQuery({
+    queryKey: ['air-quality', weather?.coord.lat, weather?.coord.lon],
+    queryFn: () => getAirPollutionByCoords(weather!.coord.lat, weather!.coord.lon),
     enabled: Boolean(weather),
   })
 
@@ -46,6 +53,12 @@ export function TodayPage() {
         <span className={styles.liveBadge}><span className={styles.liveDot} /> Оновлюється наживо</span>
       </div>
       <CurrentWeatherCard weather={weather} />
+      <AirQualityCard
+        data={airQualityQuery.data}
+        isLoading={airQualityQuery.isLoading}
+        error={airQualityQuery.error}
+      />
+      <OutdoorActivityCard weather={weather} airQuality={airQualityQuery.data} />
       <div className={styles.contentGrid}>
         <section className={styles.panel}>
           <div className={styles.sectionHeading}>

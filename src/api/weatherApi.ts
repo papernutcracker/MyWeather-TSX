@@ -3,6 +3,7 @@ import type {
   CurrentWeatherDTO,
   ForecastResponseDTO,
   NearbyResponseDTO,
+  AirPollutionResponseDTO,
 } from '../types/weather.types'
 
 const API_KEY = import.meta.env.VITE_OWM_API_KEY
@@ -39,6 +40,16 @@ export async function getCurrentWeatherByCoords(
 export async function getForecastByCity(city: string): Promise<ForecastResponseDTO> {
   const { data } = await weatherClient.get<ForecastResponseDTO>('/forecast', {
     params: { q: city },
+  })
+  return data
+}
+
+export async function getAirPollutionByCoords(
+  lat: number,
+  lon: number,
+): Promise<AirPollutionResponseDTO> {
+  const { data } = await weatherClient.get<AirPollutionResponseDTO>('/air_pollution', {
+    params: { lat, lon },
   })
   return data
 }

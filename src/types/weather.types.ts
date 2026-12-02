@@ -10,6 +10,7 @@ export interface CurrentWeatherDTO {
   name: string
   dt: number
   timezone: number
+  visibility?: number
   coord: { lat: number; lon: number }
   main: {
     temp: number
@@ -47,4 +48,22 @@ export interface ForecastResponseDTO {
 
 export interface NearbyResponseDTO {
   list: CurrentWeatherDTO[]
+}
+
+export interface AirPollutionResponseDTO {
+  coord: { lon: number; lat: number }
+  list: Array<{
+    dt: number
+    main: { aqi: number }
+    components: {
+      co: number
+      no: number
+      no2: number
+      o3: number
+      so2: number
+      pm2_5: number
+      pm10: number
+      nh3: number
+    }
+  }>
 }

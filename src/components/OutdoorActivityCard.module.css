@@ -1,0 +1,122 @@
+.card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #edf1f7;
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 6px 16px #2c497508;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 15px;
+}
+
+.icon {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 11px;
+  color: #477ef2;
+  background: #eef4ff;
+}
+
+.heading h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.heading p {
+  margin-top: 4px;
+  color: #9aa6b8;
+  font-size: 11px;
+}
+
+.activityOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.activityButton {
+  display: inline-flex;
+  min-height: 36px;
+  flex: 1 1 100px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid #e8edf5;
+  border-radius: 10px;
+  color: #75849a;
+  background: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  transition: border-color .2s, color .2s, background .2s;
+}
+
+.activityButton:hover {
+  border-color: #b7ceff;
+}
+
+.activityButton:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.activitySelected {
+  border-color: #b7ceff;
+  color: #3970dc;
+  background: #eff5ff;
+}
+
+.recommendation {
+  padding: 13px 15px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.recommendation strong {
+  font-size: 13px;
+}
+
+.recommendation p,
+.recommendation ul {
+  margin: 5px 0 0;
+}
+
+.recommendation ul {
+  padding-left: 18px;
+}
+
+.recommendation li + li {
+  margin-top: 3px;
+}
+
+.good {
+  color: #28734e;
+  background: #eaf7f0;
+}
+
+.caution {
+  color: #8a641c;
+  background: #fff5df;
+}
+
+.avoid {
+  color: #a43e4b;
+  background: #fdecef;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 16px;
+  }
+}

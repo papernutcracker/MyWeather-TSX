@@ -70,7 +70,7 @@
 
 .weatherHighlights {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 16px;
 }
 
@@ -146,6 +146,11 @@
   }
 
   .weatherHighlights > div:nth-child(3) {
+    padding-left: 0;
+    border: 0;
+  }
+
+  .weatherHighlights > div:nth-child(5) {
     padding-left: 0;
     border: 0;
   }

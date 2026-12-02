@@ -3,7 +3,6 @@ import { Search } from 'lucide-react'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
-import feedbackStyles from './Feedback.module.css'
 import styles from './SearchCityForm.module.css'
 
 const searchSchema = z.object({
@@ -32,7 +31,7 @@ export function SearchCityForm({ city, onSearch }: SearchCityFormProps) {
 
   return (
     <form className={styles.searchForm} onSubmit={handleSubmit(({ city: value }) => onSearch(value.trim()))}>
-      <label className={feedbackStyles.visuallyHidden} htmlFor="city-search">Пошук міста</label>
+      <label className={styles.visuallyHidden} htmlFor="city-search">Пошук міста</label>
       <Search size={19} aria-hidden="true" />
       <input id="city-search" placeholder="Знайти місто..." autoComplete="off" {...register('city')} />
       <button type="submit">Знайти</button>

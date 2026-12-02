@@ -1,0 +1,141 @@
+.card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #edf1f7;
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 6px 16px #2c497508;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.icon {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 11px;
+  color: #4a9b79;
+  background: #eaf7f0;
+}
+
+.heading h2 {
+  font-family: Manrope, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.heading p {
+  margin-top: 4px;
+  color: #9aa6b8;
+  font-size: 11px;
+}
+
+.aqiBadge {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.aqiGood {
+  color: #28734e;
+  background: #e4f6eb;
+}
+
+.aqiFair {
+  color: #6a741d;
+  background: #f3f5d9;
+}
+
+.aqiModerate {
+  color: #99621b;
+  background: #fff0d9;
+}
+
+.aqiPoor {
+  color: #a64c27;
+  background: #ffeadf;
+}
+
+.aqiVeryPoor {
+  color: #a43e4b;
+  background: #fde7eb;
+}
+
+.summary {
+  margin-bottom: 16px;
+  color: #75849a;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.pollutantGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 9px;
+}
+
+.pollutant {
+  display: grid;
+  gap: 5px;
+  padding: 11px 12px;
+  border: 1px solid #edf1f7;
+  border-radius: 11px;
+  background: #f8faff;
+}
+
+.pollutant dt {
+  color: #8c99ac;
+  font-size: 10px;
+}
+
+.pollutant dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pollutant dd span {
+  color: #98a4b5;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.state {
+  color: #98a4b5;
+  font-size: 12px;
+}
+
+.error {
+  color: #bf5551;
+}
+
+@media (max-width: 600px) {
+  .card {
+    padding: 16px;
+  }
+
+  .pollutantGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .heading {
+    align-items: flex-start;
+  }
+}

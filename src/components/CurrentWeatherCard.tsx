@@ -38,6 +38,16 @@ export function CurrentWeatherCard({ weather }: CurrentWeatherCardProps) {
         <div><span>Вітер</span><strong>{degToCompass(weather.wind.deg)} {Math.round(weather.wind.speed)} м/с</strong></div>
         <div><span>Вологість</span><strong>{weather.main.humidity}%</strong></div>
         <div><span>Тиск</span><strong>{weather.main.pressure} гПа</strong></div>
+        <div>
+          <span>Видимість</span>
+          <strong>
+            {weather.visibility === undefined
+              ? '—'
+              : weather.visibility >= 10000
+                ? '≥10 км'
+                : `${(weather.visibility / 1000).toFixed(1)} км`}
+          </strong>
+        </div>
       </div>
       <div className={styles.sunTimes}>
         <div><Sunrise size={18} /><span>Схід сонця</span><strong>{formatCityTime(weather.sys.sunrise, weather.timezone)}</strong></div>
