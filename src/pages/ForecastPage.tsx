@@ -1,8 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
-import axios from 'axios'
 import { useMemo, useState } from 'react'
 import { Link, useOutletContext } from 'react-router'
-import { getForecastByCity } from '../api/weatherApi'
+import { getForecastByCity, isCityNotFoundError } from '../api/weatherApi'
 import { CityNotFoundState } from '../components/CityNotFoundState'
 import { DailyForecastCards } from '../components/DailyForecastCards'
 import { HourlyForecastList } from '../components/HourlyForecastList'
@@ -30,8 +29,7 @@ export function ForecastPage() {
   const activeDate = days.some((day) => day.date === selectedDate) ? selectedDate : days[0]?.date ?? ''
 
   if (isWeatherLoading && forecastQuery.isLoading) return <div className={`${feedbackStyles.messageCard} ${feedbackStyles.loadingCard}`}><span className={feedbackStyles.loader} />Завантажуємо прогноз...</div>
-  if ((axios.isAxiosError(weatherError) && weatherError.response?.status === 404 ||
-    axios.isAxiosError(forecastQuery.error) && forecastQuery.error.response?.status === 404) && cityParam) {
+  if (isCityNotFoundError(weatherError) && cityParam) {
     return <CityNotFoundState query={cityParam} onReset={resetCity} />
   }
   if (forecastQuery.error) return <div className={`${feedbackStyles.messageCard} ${feedbackStyles.errorCard}`}>{forecastQuery.error.message}</div>

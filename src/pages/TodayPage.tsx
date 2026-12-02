@@ -1,8 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
-import axios from 'axios'
 import { ArrowRight, Clock3, MapPin, RefreshCw } from 'lucide-react'
 import { Link, useOutletContext } from 'react-router'
-import { getAirPollutionByCoords, getForecastByCity, getNearbyByCoords } from '../api/weatherApi'
+import { getAirPollutionByCoords, getForecastByCity, getNearbyByCoords, isCityNotFoundError } from '../api/weatherApi'
 import { AirQualityCard } from '../components/AirQualityCard'
 import { CityNotFoundState } from '../components/CityNotFoundState'
 import { CurrentWeatherCard } from '../components/CurrentWeatherCard'
@@ -34,7 +33,7 @@ export function TodayPage() {
   })
 
   if (isWeatherLoading) return <div className={`${feedbackStyles.messageCard} ${feedbackStyles.loadingCard}`}><span className={feedbackStyles.loader} />Завантажуємо погоду...</div>
-  if (axios.isAxiosError(weatherError) && weatherError.response?.status === 404 && cityParam) {
+  if (isCityNotFoundError(weatherError) && cityParam) {
     return <CityNotFoundState query={cityParam} onReset={resetCity} />
   }
   if (weatherError) return <div className={`${feedbackStyles.messageCard} ${feedbackStyles.errorCard}`}>{weatherError.message}</div>

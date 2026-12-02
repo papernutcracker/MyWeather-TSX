@@ -22,7 +22,9 @@ const DEFAULT_CITY = 'Kyiv'
 export function RootLayout() {
   const [searchParams, setSearchParams] = useSearchParams()
   const cityParam = searchParams.get('city')
+  const geolocationAvailable = typeof navigator !== 'undefined' && Boolean(navigator.geolocation)
   const [coords, setCoords] = useState<{ lat: number; lon: number } | null>(null)
+  const [locationFallbackReady, setLocationFallbackReady] = useState(!geolocationAvailable)
   const [citySelected, setCitySelected] = useState(false)
   const geoStarted = useRef(false)
   const useCoordinates = Boolean(coords && (!citySelected || !cityParam))
@@ -33,25 +35,22 @@ export function RootLayout() {
     queryFn: () => useCoordinates && coords
       ? getCurrentWeatherByCoords(coords.lat, coords.lon)
       : getCurrentWeatherByCity(cityParam ?? DEFAULT_CITY),
-    enabled: Boolean(cityParam || coords),
+    enabled: Boolean(cityParam || coords || locationFallbackReady),
   })
 
   useEffect(() => {
     if (cityParam || geoStarted.current) return
     geoStarted.current = true
-    if (!navigator.geolocation) {
-      setSearchParams({ city: DEFAULT_CITY }, { replace: true })
-      return
-    }
+    if (!geolocationAvailable) return
     navigator.geolocation.getCurrentPosition(
       ({ coords: position }) => setCoords({ lat: position.latitude, lon: position.longitude }),
-      () => setSearchParams({ city: DEFAULT_CITY }, { replace: true }),
+      () => setLocationFallbackReady(true),
       { timeout: 8000, maximumAge: 300000 },
     )
-  }, [cityParam, setSearchParams])
+  }, [cityParam, geolocationAvailable])
 
   useEffect(() => {
-    if (!cityParam && currentQuery.data?.name) {
+    if (!cityParam && coords && currentQuery.data?.name) {
       setSearchParams({ city: currentQuery.data.name }, { replace: true })
     }
   }, [cityParam, coords, currentQuery.data, setSearchParams])
@@ -68,7 +67,7 @@ export function RootLayout() {
     city: currentQuery.data?.name ?? cityParam ?? DEFAULT_CITY,
     cityParam,
     weather: currentQuery.data,
-    isWeatherLoading: currentQuery.isLoading || (!cityParam && !coords),
+    isWeatherLoading: currentQuery.isLoading || (!cityParam && !coords && !locationFallbackReady),
     weatherError: currentQuery.error,
     selectCity,
     resetCity,

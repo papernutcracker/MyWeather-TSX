@@ -8,6 +8,11 @@ import type {
 
 const API_KEY = import.meta.env.VITE_OWM_API_KEY
 
+interface OpenWeatherErrorDTO {
+  cod?: string | number
+  message?: string
+}
+
 export const weatherClient = axios.create({
   baseURL: import.meta.env.VITE_OWM_BASE_URL ?? 'https://api.openweathermap.org/data/2.5',
   timeout: 8000,
@@ -52,6 +57,15 @@ export async function getAirPollutionByCoords(
     params: { lat, lon },
   })
   return data
+}
+
+export function isCityNotFoundError(error: unknown): boolean {
+  if (!axios.isAxiosError<OpenWeatherErrorDTO>(error)) return false
+
+  const response = error.response
+  return response?.status === 404
+    && Number(response.data?.cod) === 404
+    && response.data?.message?.trim().toLowerCase() === 'city not found'
 }
 
 export async function getNearbyByCoords(lat: number, lon: number): Promise<CurrentWeatherDTO[]> {
