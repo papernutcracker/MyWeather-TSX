@@ -23,14 +23,17 @@ export function RootLayout() {
   const [searchParams, setSearchParams] = useSearchParams()
   const cityParam = searchParams.get('city')
   const [coords, setCoords] = useState<{ lat: number; lon: number } | null>(null)
+  const [citySelected, setCitySelected] = useState(false)
   const geoStarted = useRef(false)
+  const useCoordinates = Boolean(coords && (!citySelected || !cityParam))
   const currentQuery = useQuery({
-    queryKey: coords && !cityParam
+    queryKey: useCoordinates && coords
       ? ['weather', 'coords', coords.lat, coords.lon]
       : ['weather', 'current', cityParam ?? DEFAULT_CITY],
-    queryFn: () => coords && !cityParam
+    queryFn: () => useCoordinates && coords
       ? getCurrentWeatherByCoords(coords.lat, coords.lon)
       : getCurrentWeatherByCity(cityParam ?? DEFAULT_CITY),
+    enabled: Boolean(cityParam || coords),
   })
 
   useEffect(() => {
@@ -51,10 +54,16 @@ export function RootLayout() {
     if (!cityParam && currentQuery.data?.name) {
       setSearchParams({ city: currentQuery.data.name }, { replace: true })
     }
-  }, [cityParam, currentQuery.data, setSearchParams])
+  }, [cityParam, coords, currentQuery.data, setSearchParams])
 
-  const selectCity = (city: string) => setSearchParams({ city }, { replace: false })
-  const resetCity = () => setSearchParams({ city: DEFAULT_CITY }, { replace: false })
+  const selectCity = (city: string) => {
+    setCitySelected(true)
+    setSearchParams({ city }, { replace: false })
+  }
+  const resetCity = () => {
+    setCitySelected(true)
+    setSearchParams({ city: DEFAULT_CITY }, { replace: false })
+  }
   const context: WeatherOutletContext = {
     city: currentQuery.data?.name ?? cityParam ?? DEFAULT_CITY,
     cityParam,
