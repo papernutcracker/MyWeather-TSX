@@ -12,7 +12,7 @@ import detailsStyles from '../components/WeatherDetails.module.css'
 import styles from './WeatherPages.module.css'
 
 export function ForecastPage() {
-  const { city, cityParam, weather, isWeatherLoading, weatherError, resetCity } =
+  const { city, cityParam, weather, temperatureUnit, isWeatherLoading, weatherError, resetCity } =
     useOutletContext<WeatherOutletContext>()
   const forecastQuery = useQuery({
     queryKey: ['weather', 'forecast', city],
@@ -47,13 +47,18 @@ export function ForecastPage() {
           <div className={styles.sectionTitle}><div><h2>Наступні 5 днів</h2><p>Оберіть день, щоб побачити прогноз по годинах</p></div></div>
         </div>
         {forecastQuery.isLoading ? <p className={styles.muted}>Завантажуємо прогноз...</p> :
-          <DailyForecastCards days={days} selectedDate={activeDate} onSelect={setSelectedDate} />}
+          <DailyForecastCards days={days} selectedDate={activeDate} temperatureUnit={temperatureUnit} onSelect={setSelectedDate} />}
       </section>
       <section className={styles.panel}>
         <div className={styles.sectionHeading}>
           <div className={styles.sectionTitle}><div><h2>Погодинний прогноз</h2><p>{activeDate ? new Intl.DateTimeFormat('uk-UA', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(`${activeDate}T12:00:00Z`)) : 'Оберіть день'}</p></div></div>
         </div>
-        <HourlyForecastList items={selectedItems} timezone={forecastQuery.data?.city.timezone ?? weather?.timezone ?? 0} variant="forecast" />
+        <HourlyForecastList
+          items={selectedItems}
+          timezone={forecastQuery.data?.city.timezone ?? weather?.timezone ?? 0}
+          temperatureUnit={temperatureUnit}
+          variant="forecast"
+        />
       </section>
       <Link className={`${styles.textLink} ${styles.backToToday}`} to={`/?city=${encodeURIComponent(city)}`}>Повернутися до сьогодні</Link>
     </div>

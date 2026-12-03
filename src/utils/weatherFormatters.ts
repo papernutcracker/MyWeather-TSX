@@ -1,5 +1,12 @@
 import type { ForecastItemDTO } from '../types/weather.types'
 
+export type TemperatureUnit = 'C' | 'F'
+
+export function formatTemperature(celsius: number, unit: TemperatureUnit): string {
+  const temperature = unit === 'F' ? (celsius * 9) / 5 + 32 : celsius
+  return `${Math.round(temperature)}°${unit}`
+}
+
 export function formatCityTime(unixSeconds: number, timezoneOffsetSeconds: number): string {
   const localDate = new Date((unixSeconds + timezoneOffsetSeconds) * 1000)
   return `${String(localDate.getUTCHours()).padStart(2, '0')}:${String(localDate.getUTCMinutes()).padStart(2, '0')}`

@@ -5,14 +5,17 @@ import { useQuery } from '@tanstack/react-query'
 import { getCurrentWeatherByCity, getCurrentWeatherByCoords } from '../api/weatherApi'
 import { SearchCityForm } from '../components/SearchCityForm'
 import type { CurrentWeatherDTO } from '../types/weather.types'
+import type { TemperatureUnit } from '../utils/weatherFormatters'
 import styles from './RootLayout.module.css'
 
 export interface WeatherOutletContext {
   city: string
   cityParam: string | null
+  temperatureUnit: TemperatureUnit
   weather?: CurrentWeatherDTO
   isWeatherLoading: boolean
   weatherError: Error | null
+  setTemperatureUnit: (unit: TemperatureUnit) => void
   selectCity: (city: string) => void
   resetCity: () => void
 }
@@ -26,6 +29,7 @@ export function RootLayout() {
   const [coords, setCoords] = useState<{ lat: number; lon: number } | null>(null)
   const [locationFallbackReady, setLocationFallbackReady] = useState(!geolocationAvailable)
   const [citySelected, setCitySelected] = useState(false)
+  const [temperatureUnit, setTemperatureUnit] = useState<TemperatureUnit>('C')
   const geoStarted = useRef(false)
   const useCoordinates = Boolean(coords && (!citySelected || !cityParam))
   const currentQuery = useQuery({
@@ -66,9 +70,11 @@ export function RootLayout() {
   const context: WeatherOutletContext = {
     city: currentQuery.data?.name ?? cityParam ?? DEFAULT_CITY,
     cityParam,
+    temperatureUnit,
     weather: currentQuery.data,
     isWeatherLoading: currentQuery.isLoading || (!cityParam && !coords && !locationFallbackReady),
     weatherError: currentQuery.error,
+    setTemperatureUnit,
     selectCity,
     resetCity,
   }
@@ -81,6 +87,10 @@ export function RootLayout() {
           <span className={styles.brandText}>my<span>weather</span></span>
         </NavLink>
         <SearchCityForm city={context.city} onSearch={selectCity} />
+        <div className={styles.temperatureToggle} role="group" aria-label="Одиниці температури">
+          <button type="button" aria-pressed={temperatureUnit === 'C'} onClick={() => setTemperatureUnit('C')}>°C</button>
+          <button type="button" aria-pressed={temperatureUnit === 'F'} onClick={() => setTemperatureUnit('F')}>°F</button>
+        </div>
         <nav className={styles.mainNav} aria-label="Головна навігація">
           <NavLink
             to={cityParam ? `/?city=${encodeURIComponent(cityParam)}` : '/'}

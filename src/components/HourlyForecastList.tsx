@@ -1,5 +1,5 @@
 import type { ForecastItemDTO } from '../types/weather.types'
-import { formatCityTime } from '../utils/weatherFormatters'
+import { formatCityTime, formatTemperature, type TemperatureUnit } from '../utils/weatherFormatters'
 import pageStyles from '../pages/WeatherPages.module.css'
 import styles from './WeatherDetails.module.css'
 import { WeatherIcon } from './WeatherIcon'
@@ -7,10 +7,11 @@ import { WeatherIcon } from './WeatherIcon'
 interface HourlyForecastListProps {
   items: ForecastItemDTO[]
   timezone: number
+  temperatureUnit: TemperatureUnit
   variant?: 'forecast'
 }
 
-export function HourlyForecastList({ items, timezone, variant }: HourlyForecastListProps) {
+export function HourlyForecastList({ items, timezone, temperatureUnit, variant }: HourlyForecastListProps) {
   if (!items.length) return <p className={pageStyles.muted}>Немає погодинного прогнозу.</p>
 
   return (
@@ -22,7 +23,7 @@ export function HourlyForecastList({ items, timezone, variant }: HourlyForecastL
           <article className={`${styles.hourlyItem} ${variant === 'forecast' ? styles.forecastHourlyItem : ''}`} key={item.dt}>
             <span>{formatCityTime(item.dt, timezone)}</span>
             <WeatherIcon icon={condition.icon} description={condition.description} className={styles.hourlyWeatherIcon} />
-            <strong>{Math.round(item.main.temp)}°</strong>
+            <strong>{formatTemperature(item.main.temp, temperatureUnit)}</strong>
             <small>{condition.description}</small>
           </article>
         )

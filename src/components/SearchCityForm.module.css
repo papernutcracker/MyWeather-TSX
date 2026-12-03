@@ -40,6 +40,11 @@
   padding: 9px 14px;
 }
 
+.searchForm button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
 .formError {
   position: absolute;
   z-index: 2;

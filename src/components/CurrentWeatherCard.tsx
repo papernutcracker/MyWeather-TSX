@@ -1,6 +1,6 @@
 import { Sunrise, Sunset } from 'lucide-react'
 import type { CurrentWeatherDTO } from '../types/weather.types'
-import { degToCompass, formatCityTime, formatDayDuration } from '../utils/weatherFormatters'
+import { degToCompass, formatCityTime, formatDayDuration, formatTemperature, type TemperatureUnit } from '../utils/weatherFormatters'
 import pageStyles from '../pages/WeatherPages.module.css'
 import detailsStyles from './WeatherDetails.module.css'
 import styles from './CurrentWeatherCard.module.css'
@@ -8,9 +8,10 @@ import { WeatherIcon } from './WeatherIcon'
 
 interface CurrentWeatherCardProps {
   weather: CurrentWeatherDTO
+  temperatureUnit: TemperatureUnit
 }
 
-export function CurrentWeatherCard({ weather }: CurrentWeatherCardProps) {
+export function CurrentWeatherCard({ weather, temperatureUnit }: CurrentWeatherCardProps) {
   const condition = weather.weather[0]
   if (!condition) return null
 
@@ -27,14 +28,14 @@ export function CurrentWeatherCard({ weather }: CurrentWeatherCardProps) {
         <div className={styles.currentTemperature}>
           <WeatherIcon icon={condition.icon} description={condition.description} className={detailsStyles.currentWeatherIcon} />
           <div>
-            <strong>{Math.round(weather.main.temp)}°</strong>
+            <strong>{formatTemperature(weather.main.temp, temperatureUnit)}</strong>
             <span>{condition.description}</span>
           </div>
         </div>
       </div>
       <div className={styles.currentDivider} />
       <div className={styles.weatherHighlights}>
-        <div><span>Відчувається</span><strong>{Math.round(weather.main.feels_like)}°</strong></div>
+        <div><span>Відчувається</span><strong>{formatTemperature(weather.main.feels_like, temperatureUnit)}</strong></div>
         <div><span>Вітер</span><strong>{degToCompass(weather.wind.deg)} {Math.round(weather.wind.speed)} м/с</strong></div>
         <div><span>Вологість</span><strong>{weather.main.humidity}%</strong></div>
         <div><span>Тиск</span><strong>{weather.main.pressure} гПа</strong></div>

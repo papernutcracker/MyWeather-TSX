@@ -1,15 +1,16 @@
 import type { ForecastItemDTO } from '../types/weather.types'
-import { formatDayLabel } from '../utils/weatherFormatters'
+import { formatDayLabel, formatTemperature, type TemperatureUnit } from '../utils/weatherFormatters'
 import styles from './WeatherDetails.module.css'
 import { WeatherIcon } from './WeatherIcon'
 
 interface DailyForecastCardsProps {
   days: Array<{ date: string; items: ForecastItemDTO[] }>
   selectedDate: string
+  temperatureUnit: TemperatureUnit
   onSelect: (date: string) => void
 }
 
-export function DailyForecastCards({ days, selectedDate, onSelect }: DailyForecastCardsProps) {
+export function DailyForecastCards({ days, selectedDate, temperatureUnit, onSelect }: DailyForecastCardsProps) {
   return (
     <div className={styles.dailyGrid}>
       {days.map(({ date, items }) => {
@@ -26,7 +27,7 @@ export function DailyForecastCards({ days, selectedDate, onSelect }: DailyForeca
           >
             <span>{formatDayLabel(date)}</span>
             {condition && <WeatherIcon icon={condition.icon} description={condition.description} className={styles.dailyWeatherIcon} />}
-            <strong>{Math.round(high)}° <span>{Math.round(low)}°</span></strong>
+            <strong>{formatTemperature(high, temperatureUnit)} <span>{formatTemperature(low, temperatureUnit)}</span></strong>
           </button>
         )
       })}

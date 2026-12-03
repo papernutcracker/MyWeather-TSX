@@ -1,12 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 import { ArrowRight, Clock3, MapPin, RefreshCw } from 'lucide-react'
-import { Link, useOutletContext } from 'react-router'
+import { Link, useOutletContext, useSearchParams } from 'react-router'
 import { getAirPollutionByCoords, getForecastByCity, getNearbyByCoords, isCityNotFoundError } from '../api/weatherApi'
 import { AirQualityCard } from '../components/AirQualityCard'
 import { CityNotFoundState } from '../components/CityNotFoundState'
 import { CurrentWeatherCard } from '../components/CurrentWeatherCard'
 import { HourlyForecastList } from '../components/HourlyForecastList'
-import { NearbyPlacesGrid } from '../components/NearbyPlacesGrid'
+import { NearbyPlacesGrid, type NearbyPlacesSort } from '../components/NearbyPlacesGrid'
 import { OutdoorActivityCard } from '../components/OutdoorActivityCard'
 import type { WeatherOutletContext } from '../layouts/RootLayout'
 import { groupForecastByDay } from '../utils/weatherFormatters'
@@ -14,8 +14,10 @@ import feedbackStyles from '../components/Feedback.module.css'
 import styles from './WeatherPages.module.css'
 
 export function TodayPage() {
-  const { city, cityParam, weather, isWeatherLoading, weatherError, selectCity, resetCity } =
+  const { city, cityParam, weather, temperatureUnit, isWeatherLoading, weatherError, selectCity, resetCity } =
     useOutletContext<WeatherOutletContext>()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const nearbySort: NearbyPlacesSort = searchParams.get('sort') === 'warmest' ? 'warmest' : 'name'
   const forecastQuery = useQuery({
     queryKey: ['weather', 'forecast', city],
     queryFn: () => getForecastByCity(city),
@@ -31,6 +33,14 @@ export function TodayPage() {
     queryFn: () => getAirPollutionByCoords(weather!.coord.lat, weather!.coord.lon),
     enabled: Boolean(weather),
   })
+  const setNearbySort = (sort: NearbyPlacesSort) => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current)
+      if (sort === 'name') next.delete('sort')
+      else next.set('sort', sort)
+      return next
+    }, { replace: true })
+  }
 
   if (isWeatherLoading) return <div className={`${feedbackStyles.messageCard} ${feedbackStyles.loadingCard}`}><span className={feedbackStyles.loader} />Завантажуємо погоду...</div>
   if (isCityNotFoundError(weatherError) && cityParam) {
@@ -51,7 +61,7 @@ export function TodayPage() {
         <div><p className={styles.eyebrow}>ВАШ ЛОКАЛЬНИЙ ПРОГНОЗ</p><h1>Гарного дня!</h1></div>
         <span className={styles.liveBadge}><span className={styles.liveDot} /> Оновлюється наживо</span>
       </div>
-      <CurrentWeatherCard weather={weather} />
+      <CurrentWeatherCard weather={weather} temperatureUnit={temperatureUnit} />
       <AirQualityCard
         data={airQualityQuery.data}
         isLoading={airQualityQuery.isLoading}
@@ -66,7 +76,7 @@ export function TodayPage() {
           </div>
           {forecastQuery.isLoading ? <p className={styles.muted}>Завантажуємо прогноз...</p> :
             forecastQuery.error ? <p className={styles.inlineError}>{forecastQuery.error.message}</p> :
-              <HourlyForecastList items={remainingToday} timezone={weather.timezone} />}
+              <HourlyForecastList items={remainingToday} timezone={weather.timezone} temperatureUnit={temperatureUnit} />}
           <Link className={styles.textLink} to={`/forecast?city=${encodeURIComponent(city)}`}>Детальний прогноз <ArrowRight size={16} /></Link>
         </section>
         <section className={styles.panel}>
@@ -76,7 +86,13 @@ export function TodayPage() {
           </div>
           {nearbyQuery.isLoading ? <p className={styles.muted}>Завантажуємо міста...</p> :
             nearbyQuery.error ? <p className={styles.inlineError}>{nearbyQuery.error.message}</p> :
-              <NearbyPlacesGrid places={nearbyQuery.data ?? []} onSelect={selectCity} />}
+              <NearbyPlacesGrid
+                places={nearbyQuery.data ?? []}
+                sortBy={nearbySort}
+                temperatureUnit={temperatureUnit}
+                onSortChange={setNearbySort}
+                onSelect={selectCity}
+              />}
         </section>
       </div>
     </div>
